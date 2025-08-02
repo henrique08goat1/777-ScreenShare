@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pagamento PIX</title>
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    h1 {
+      color: #00bfff;
+      margin-bottom: 20px;
+    }
+    .pix-code {
+      margin: 20px auto;
+      width: 250px;
+      height: 250px;
+    }
+    .pix-number {
+      font-size: 1.3rem;
+      margin-top: 15px;
+      background: #111;
+      padding: 15px 20px;
+      border-radius: 10px;
+      display: inline-block;
+      user-select: all;
+      cursor: pointer;
+    }
+    .copy-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #00bfff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #000;
+      transition: background 0.3s;
+    }
+    .copy-btn:hover {
+      background: #008ccc;
+    }
+    .msg-copied {
+      margin-top: 10px;
+      color: #0f0;
+      display: none;
+    }
+    .notice {
+      margin-top: 30px;
+      background: #005bb5;
+      padding: 15px 20px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      color: #d0eaff;
+    }
+    .notice a {
+      color: #a0d8ff;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 10px;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+    #payment-section {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pagamento via PIX</h1>
+
+  <div id="form-section">
+    <div class="form-group">
+      <input type="text" id="nome" placeholder="Nome" required />
+    </div>
+    <div class="form-group">
+      <input type="text" id="sobrenome" placeholder="Sobrenome" required />
+    </div>
+    <div class="form-group">
+      <input type="email" id="email" placeholder="E-mail" required />
+    </div>
+    <button class="copy-btn" onclick="confirmarDados()">Confirmar Dados</button>
+  </div>
+
+  <div id="payment-section">
+    <img class="pix-code" src="https://chart.googleapis.com/chart?chs=250x250&cht=qr&chl=00020126360014BR.GOV.BCB.PIX0114198920547095204000053039865404500505802BR5925198920547096009Sao Paulo61080540900062070503***6304ABCD" alt="QR Code PIX" />
+    <div>
+      <div class="pix-number" id="pix-number">+55 47 9138-9449</div>
+      <button class="copy-btn" onclick="copyPix()">Copiar PIX "número de telefone"</button>
+    </div>
+    <div class="msg-copied" id="msg-copied">PIX copiado!</div>
+    <div class="notice">
+      Após a compra, <a href="https://discord.gg/QADXJXExUS" target="_blank">abra um ticket no Discord da 777 ScreenShare</a> para ativação do seu curso.
+    </div>
+  </div>
+
+  <script>
+    function copyPix() {
+      const pix = document.getElementById('pix-number').textContent;
+      navigator.clipboard.writeText(pix).then(() => {
+        const msg = document.getElementById('msg-copied');
+        msg.style.display = 'block';
+        setTimeout(() => {
+          msg.style.display = 'none';
+        }, 2000);
+      });
+    }
+    
+    
+
+    function confirmarDados() {
+      const nome = document.getElementById('nome').value.trim();
+      const sobrenome = document.getElementById('sobrenome').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+
+      if (!nome || !sobrenome || !email) {
+        alert('Preencha todos os campos!');
+        return;
+      }
+
+      const webhookURL = 'https://canary.discord.com/api/webhooks/1401011148295372902/ldX-iAYincmow4949xllr7ztCYgGBNht0fKq7jgmjqXVB7Z_9IgbOfddsKpfB0qcSs82';
+      const content = `📥 **Nova solicitação de pagamento PIX**\n\n👤 Nome: \`${nome} ${sobrenome}\`\n📧 E-mail: \`${email}\`\n🕐 Data: <t:${Math.floor(Date.now()/1000)}:F>`;
+
+      fetch(webhookURL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content })
+      }).then(() => {
+        document.getElementById('form-section').style.display = 'none';
+        document.getElementById('payment-section').style.display = 'block';
+      }).catch(() => {
+        alert('Erro ao enviar os dados. Tente novamente.');
+      });
+    }
+  </script>
+</body>
+</html>

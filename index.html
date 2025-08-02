@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>777 ScreenShare — Curso Profissional</title>
+<style>
+  :root {
+    --cor-principal-start: #000dff;
+    --cor-principal-end: #000000;
+    --cor-destaque: #00ffcc;
+    --cor-preco: #00ffcc;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0a0a0a;
+    color: #f0f0f0;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(90deg, var(--cor-principal-start), var(--cor-principal-end));
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 3.2rem;
+  }
+  .btn-scroll {
+    margin-top: 25px;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    background: #00aaff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-scroll:hover {
+    transform: scale(1.05);
+    background: #0077aa;
+  }
+  section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  section h2 {
+    font-size: 2.7rem;
+    margin-bottom: 35px;
+    text-align: center;
+    color: var(--cor-destaque);
+  }
+  .beneficios ul {
+    list-style: none;
+    padding: 0;
+  }
+  .beneficios li {
+    padding: 12px 0;
+    border-bottom: 1px solid #222;
+  }
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    justify-content: center;
+  }
+  .card {
+    background: #121212;
+    padding: 30px;
+    border-radius: 12px;
+    width: 320px;
+    border: 1px solid #000cff;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 18px #00aaffaa;
+  }
+  .card h3 {
+    color: var(--cor-destaque);
+    margin-bottom: 18px;
+  }
+  .card p.desc {
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .price {
+    font-size: 1.6rem;
+    color: var(--cor-preco);
+    margin-bottom: 18px;
+  }
+  .card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+  }
+  .card ul li {
+    padding: 6px 0;
+  }
+  .card button {
+    background: #00aaff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .card button:hover {
+    background: #0077aa;
+  }
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: #000;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>777 ScreenShare — Torne-se um Profissional em SS</h1>
+  <button class="btn-scroll" onclick="document.getElementById('precos').scrollIntoView({ behavior: 'smooth' })">Ver Planos</button>
+</header>
+
+<section class="beneficios">
+  <h2>Por que escolher a 777?</h2>
+  <ul>
+    <li>Aulas atualizadas com as últimas técnicas de telagem</li>
+    <li>Mentorias em tempo real com especialistas da comunidade</li>
+    <li>Grupo exclusivo com trocas de experiências e métodos</li>
+    <li>Certificação e oportunidade de contratação em parcerias</li>
+  </ul>
+</section>
+
+<section id="precos">
+  <h2>Nossos Planos</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>777 Pro 🔍</h3>
+      <p class="desc">Domine técnicas avançadas de SS com mentoria direta</p>
+      <p class="price">R$59,90 <span>/acesso vitalício</span></p>
+      <ul>
+        <li>Mentoria personalizada</li>
+        <li>Acesso a ferramentas premium</li>
+        <li>Grupo VIP com conteúdo exclusivo</li>
+        <li>Atualizações semanais</li>
+      </ul>
+      <button onclick="window.open('pagamento.html', '_blank')">Inscreva-se</button>
+    </div>
+    <div class="card">
+      <h3>777 Básico 🔥</h3>
+      <p class="desc">Comece do zero com conteúdo direto ao ponto</p>
+      <p class="price">R$29,90 <span>/acesso vitalício</span></p>
+      <ul>
+        <li>Curso do básico ao intermediário</li>
+        <li>Plataforma moderna e acessível</li>
+        <li>Suporte em grupo</li>
+        <li>Acesso imediato</li>
+      </ul>
+      <button onclick="window.open('pagamento.html', '_blank')">Começar Agora</button>
+    </div>
+    <div class="card">
+      <h3>Anti-Bypass Ninja 🛡️</h3>
+      <p class="desc">Pare de ser enganado por cheats. Controle tudo.</p>
+      <p class="price">R$89,90 <span>/acesso vitalício</span></p>
+      <ul>
+        <li>Métodos para detectar e prevenir bypass</li>
+        <li>Ferramentas exclusivas</li>
+        <li>Comunidade ativa de segurança</li>
+        <li>Webinars mensais</li>
+      </ul>
+      <button onclick="window.open('pagamento.html', '_blank')">Garantir Vaga</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 777 ScreenShare. Todos os direitos reservados.
+</footer>
+
+</body>
+</html>
